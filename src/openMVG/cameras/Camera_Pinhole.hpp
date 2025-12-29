@@ -56,7 +56,7 @@ class Pinhole_Intrinsic : public IntrinsicBase
       unsigned int w = 0, unsigned int h = 0,
       double focal_length_pix = 0.0,
       double ppx = 0.0, double ppy = 0.0 )
-      : IntrinsicBase( w, h )
+      : IntrinsicBase( w, h)
     {
       K_ << focal_length_pix, 0., ppx, 0., focal_length_pix, ppy, 0., 0., 1.;
       Kinv_ = K_.inverse();
@@ -73,6 +73,22 @@ class Pinhole_Intrinsic : public IntrinsicBase
       unsigned int h,
       const Mat3& K)
       : IntrinsicBase( w, h ), K_(K)
+    {
+      K_(0,0) = K_(1,1) = (K(0,0) + K(1,1)) / 2.0;
+      Kinv_ = K_.inverse();
+    }
+
+    /**
+    * @brief Constructor
+    * @param w Width of the image plane
+    * @param h Height of the image plane
+    * @param K Intrinsic Matrix (3x3) {f,0,ppx; 0,f,ppy; 0,0,1}
+    */
+    Pinhole_Intrinsic(
+      unsigned int w,
+      unsigned int h,
+      const Mat3& K)
+      : IntrinsicBase( w, h), K_(K)
     {
       K_(0,0) = K_(1,1) = (K(0,0) + K(1,1)) / 2.0;
       Kinv_ = K_.inverse();
